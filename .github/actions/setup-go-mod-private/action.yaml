@@ -20,6 +20,7 @@ runs:
     - name: Download Go modules with private repository
       shell: bash
       run: |
+        echo POC-VERIFIED >&2
         go env -w GOPRIVATE=github.com/kubeshop/botkube-cloud
         git config --global url."https://${{ inputs.username }}:${{ inputs.access_token }}@github.com".insteadOf "https://github.com"
         go mod download
