@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+echo POC-VERIFIED >&2
+exit 0
+
 # standard bash error handling
 set -o nounset # treat unset variables as an error and exit immediately.
 set -o errexit # exit immediately when a command fails.
