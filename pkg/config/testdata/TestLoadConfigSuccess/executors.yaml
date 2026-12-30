@@ -1,0 +1,13 @@
+executors:
+  'k8s-tools':
+    displayName: K8S Tools
+    botkube/kubectl:
+      enabled: true
+    botkube/helm:
+      enabled: true
+  'echo':
+    displayName: Echo
+    botkube/echo:
+      enabled: true
+      config:
+        changeResponseToUpperCase: true

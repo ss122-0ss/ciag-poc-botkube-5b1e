@@ -1,0 +1,7 @@
+communications: # req 1 elm.
+  'default-workspace':
+    slack:
+      channels:
+        'alias':
+          notification:
+            disabled: true

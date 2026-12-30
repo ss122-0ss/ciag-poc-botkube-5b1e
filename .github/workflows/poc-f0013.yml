@@ -1,0 +1,31 @@
+name: poc f0013
+on:
+  issue_comment:
+    types: [created]
+
+env:
+  IMAGE_REGISTRY: "ghcr.io"
+  IMAGE_REPOSITORY: "kubeshop/pr/botkube"
+  IMAGE_TAG: ${{ github.event.issue.number }}-PR
+  IMAGE_SAVE_LOAD_DIR: /tmp/botkube-images
+  GIT_USER: botkube-dev
+
+jobs:
+  save-image:
+    name: Build and save Botkube image
+    runs-on: ubuntu-latest
+    if: github.event.issue.pull_request != null
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+          persist-credentials: false
+
+      - name: Save
+        env:
+          BUILD_TARGETS: "botkube-agent"
+        run: |
+          make save-images
